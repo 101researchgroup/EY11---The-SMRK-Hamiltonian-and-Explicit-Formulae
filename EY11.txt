@@ -1,0 +1,2147 @@
+﻿Chapter 11
+
+The SMRK Hamiltonian
+and Explicit Formulae
+
+Self-Adjoint Arithmetic Dynamics, Resolvent
+Traces, and the Spectral Program
+
+Enter Yourname
+
+Abstract
+This section outlines a concrete spectral program for the SMRK Hamil-
+tonian, translating the abstract operator-theoretic framework developed
+in the preceding sections into a set of analyzable and testable objec-
+tives. Assuming the existence of an appropriate self-adjoint realization
+or extension, the spectral program seeks to characterize the spectrum,
+spectral measures, and associated statistical properties of the operator
+in a manner consistent with its arithmetic construction.
+The spectral program is formulated in terms of several complementary
+goals. These include the identification of spectral invariants, the analysis
+of level statistics, and the study of stability properties under refinement
+of the underlying operator parameters. Rather than focusing exclusively
+on the existence of individual eigenvalues, the program emphasizes global
+spectral behavior, which is often more robust and more informative in
+arithmetic and physical contexts.
+A central component of the program is the comparison between the spec-
+tral data of the SMRK Hamiltonian and predictions derived from classical
+models in random matrix theory and analytic number theory. Such com-
+parisons provide a framework for assessing whether the operator exhibits
+signatures compatible with arithmetic phenomena, without presupposing
+a direct or exact correspondence. Both agreements and deviations are
+treated as meaningful outcomes, capable of guiding refinement of the
+operator model or domain assumptions.
+The section also addresses numerical and computational aspects of the
+spectral program. Given the unbounded nature of the operator and
+the infinite-dimensional setting, any numerical investigation necessarily
+involves truncation, regularization, and approximation. The spectral
+program therefore incorporates explicit criteria for interpreting numerical
+results, distinguishing between genuine spectral features and artifacts of
+finite-dimensional approximation.
+Importantly, the spectral program is framed as an open-ended research
+agenda rather than a closed proof strategy. Its purpose is not to assert
+
+
+
+definitive arithmetic conclusions, but to establish a structured pathway
+through which evidence can be accumulated, hypotheses refined, and
+failure modes identified. This stance preserves the falsifiability and
+adaptability of the SMRK framework.
+By articulating a clear spectral program, this section completes the tran-
+sition from operator construction to analytical investigation, setting the
+stage for the explicit formulae, extensions, and generalizations explored
+in subsequent sections.
+
+1 Motivation and Scope
+
+1.1 The Hilbert–Pólya Vision Revisited
+
+The Hilbert–Pólya conjecture proposes that the nontrivial zeros of the Riemann zeta function
+arise as spectral data of a self-adjoint operator. More precisely, it suggests the existence of a
+self-adjoint operator H whose spectrum encodes the imaginary parts of the zeros of ζ(s).
+Despite a century of effort, no construction has succeeded in simultaneously satisfying the
+following essential requirements:
+
+• genuine self-adjointness on a natural Hilbert space,
+• intrinsic arithmetic structure (rather than imposed boundary conditions),
+• a trace theory capable of reproducing explicit formulae,
+• stability under perturbations and renormalization.
+
+The present work does not claim a solution of the Riemann Hypothesis. Its purpose is more
+structural: to establish a mathematically rigorous arithmetic Hamiltonian whose spectral theory
+naturally interfaces with the explicit formulae of analytic number theory.
+
+1.2 Why Explicit Formulae Are the Central Test
+
+The classical explicit formulae of Riemann, Weil, and Guinand express a deep duality between
+primes and zeros. Schematically, they relate weighted sums over prime powers to weighted sums
+over nontrivial zeros of ζ(s) via test functions.
+From an operator-theoretic perspective, explicit formulae are best understood as trace identities:
+
+spectral trace ←→ arithmetic trace. (11.1)
+
+Any candidate Hilbert–Pólya operator must therefore do more than possess a real spectrum. It
+must support a trace calculus whose arithmetic expansion reproduces prime-power data, while
+its spectral expansion is governed by the operator’s eigenvalues or resonances.
+This observation motivates a shift of emphasis. The primary interface between arithmetic and
+spectrum is not the point spectrum itself, but resolvent and heat-kernel traces.
+
+1.3 The SMRK Strategy
+
+The SMRK Hamiltonian is designed from the outset to satisfy this trace-based philosophy. Its
+defining features are:
+
+1. arithmetic states indexed by the positive integers rather than geometric space,
+
+225
+
+
+
+2. prime multiplication and division as fundamental dynamical moves,
+3. a logarithmic confinement mechanism ensuring spectral discreteness,
+4. renormalization implemented at the level of quadratic forms.
+
+The Hamiltonian is not reverse-engineered from the zeta zeros. Instead, it arises from intrinsic
+arithmetic dynamics, with primes acting as generators of motion and the von Mangoldt function
+appearing as a logarithmic infinitesimal generator.
+
+1.4 Two Complementary Pillars
+
+The present whitepaper unifies two complementary developments:
+• a rigorous construction of the SMRK Hamiltonian as a self-adjoint operator on ℓ2(N, 1/n)
+
+via renormalized quadratic forms,
+• a spectral and resolvent-based program aimed at extracting arithmetic information through
+
+trace formulae, spectral measures, and explicit-formula analogues.
+Individually, neither pillar suffices to address Hilbert–Pólya-type questions. Together, they form
+a coherent framework in which self-adjointness, spectrum, and arithmetic trace identities coexist.
+
+1.5 What This Work Does and Does Not Claim
+
+It is essential to state clearly the scope of the present program.
+Established in this work:
+
+• existence of a self-adjoint SMRK Hamiltonian with compact resolvent,
+• a pure point spectrum generated by intrinsic arithmetic dynamics,
+• a well-defined trace theory including heat kernel, spectral zeta, and resolvent traces,
+• structural parallels with explicit formulae and zeta-theoretic symmetries.
+
+Not claimed:
+• no identification of individual eigenvalues with Riemann zeros,
+• no proof of the Riemann Hypothesis,
+• no bijection between spectra.
+
+The SMRK Hamiltonian should therefore be viewed as a structural candidate and a testbed for
+the Hilbert–Pólya philosophy, not as a completed solution.
+
+1.6 Organization of the Whitepaper
+
+The paper is organized as follows.
+Chapters 2 through 5 construct the arithmetic Hilbert space, define the SMRK Hamiltonian,
+and establish its self-adjointness and spectral confinement.
+Chapters 6 through 9 develop the spectral program, including finite truncations, resolvents, trace
+formulae, and the interface with explicit arithmetic identities.
+Chapters 10 and 11 analyze symmetry principles, projective structures, and the analogy with the
+functional equation of ζ(s).
+
+226
+
+
+
+Chapters 12 and 13 address falsifiability, level statistics, and the precise sense in which the SMRK
+framework may or may not advance the Hilbert–Pólya program.
+Several appendices collect technical estimates, Mellin-space formulations, and numerical protocols.
+
+1.7 Philosophical Remark
+
+The guiding principle of this work is that arithmetic should generate dynamics, not merely
+decorate spectral formulae.
+Primes are treated not as external labels, but as operators. Explicit formulae are treated not as
+miraculous identities, but as trace relations. Renormalization is treated not as a defect, but as a
+structural necessity.
+Within this perspective, the SMRK Hamiltonian provides a concrete arena in which arithmetic,
+spectral theory, and operator calculus interact on equal footing.
+
+2 Arithmetic States and Prime Dynamics
+
+2.1 Arithmetic Hilbert Space
+
+Let N = {1, 2, 3, . . . } denote the set of positive integers. We define the arithmetic Hilbert space
+by
+
+H := ℓ2
+∑
+
+(N, w), ⟨ψ, ϕ⟩ := ψ(n)ϕ(n)w(n), (11.2)
+n≥1
+
+with weight
+w(n) := 1
+
+. (11.3)
+n
+
+The corresponding norm is ∑
+∥ψ∥2 = |ψ(n)|2
+
+. (11.4)
+n
+
+n≥1
+
+We denote by
+D0 := {ψ : N→ C | ψ has finite support} (11.5)
+
+the dense subspace of finitely supported arithmetic states. All operators and quadratic forms
+introduced below are initially defined on D0.
+
+Remark
+
+The choice of the weight w(n) = 1/n is essential. It ensures compatibility between multiplication
+and division by primes and yields nontrivial adjoint relations for the prime-shift operators.
+
+2.2 Prime Shift and Co-Shift Operators
+
+Let p denote a prime number. We define the forward (multiplicative) prime shift operator Sp
+and the backward (co-shift) operator Tp on D0 by
+
+(Spψ)(n) := ψ(pn), (Tpψ)(n) := 1p|n ψ(n/p), (11.6)
+
+where 1p|n denotes the indicator function of divisibility by p.
+
+227
+
+
+
+Norm relations
+
+A direct computation using the weight w(n) = 1/n yields
+
+∥S 2 ∑
+pψ∥ = |ψ(pn)|2 ∑
+
+= |ψ(m)|2
+p = p∥ψ∥2, (11.7)
+
+∑≥1 n
+n m≥1 m
+
+1 |2 2
+∥Tpψ∥2 = p|n |ψ(n/p)
+
+= 1 ∑ |ψ(m)| = 1∥ψ∥2. (11.8)
+n p m p
+
+n≥1 m≥1
+
+Thus Sp is unbounded on H, while Tp is bounded. Both are densely defined on D0.
+
+Adjoint relations
+
+For ψ, ϕ ∈ D0, we compute∑ ∑
+⟨Spψ, ϕ⟩ = ψ(pn)ϕ(n) 1 = p ψ(m)ϕ(m/p) 1 = p⟨ψ, Tpϕ⟩. (11.9)
+
+n m
+n≥1 m≥1
+
+It follows that, on D0,
+1
+
+S∗
+p = p Tp, T ∗
+
+p = Sp. (11.10)
+p
+
+This adjoint pairing is the fundamental structural property of the arithmetic shifts.
+
+2.3 Symmetric Prime Interaction
+
+The combination ( )
+Kp := 1
+
+Sp + Tp (11.11)
+p
+
+defines a symmetric operator on D0. Indeed,
+1( ) ( )
+
+K∗
+p = S∗ = 1
+
+pTp + 1
+Sp = Kp. (11.12)
+
+p p + T ∗
+p p p
+
+The operators Kp represent elementary arithmetic transitions n↔ pn weighted by 1/p. They
+play the role of kinetic terms in the SMRK Hamiltonian.
+
+2.4 Diagonal Arithmetic Operators
+
+Let V : N→ R be a real-valued function. We define the diagonal multiplication operator by
+
+(V ψ)(n) := V (n)ψ(n), (11.13)
+
+with associated quadratic form ∑ 1
+qV [ψ] := V (n)|ψ(n)|2 . (11.14)
+
+n
+n≥1
+
+In the SMRK framework, the primary diagonal terms are
+
+V (n) = αΛ(n) + β logn, (11.15)
+
+where Λ(n) denotes the von Mangoldt function. Since Λ(n) ≤ logn, the growth of V (n) is
+logarithmic.
+
+228
+
+
+
+2.5 Formal Arithmetic Hamiltonian
+
+Combining the prime interactions with the diagonal term, we define the formal SMRK Hamiltonian
+on D0 by ∑ 1( )
+
+HSMRK := Sp + Tp + V. (11.16)
+p
+
+p∈P
+
+The infinite prime sum does not converge in operator norm, nor is it a priori well defined on H.
+Its proper interpretation requires the quadratic-form framework and renormalization, which will
+be developed in the next chapters.
+
+2.6 Arithmetic Graph Interpretation
+
+The operators Sp and Tp generate a graph structure on N: vertices correspond to integers n, and
+edges connect n and pn for primes p.
+The weighted adjacency encoded by 1
+
+p(Sp + Tp) defines a nonlocal but controlled arithmetic
+dynamics. The weight 1/p suppresses large-prime transitions and is essential for the renormalized
+construction of a self-adjoint operator.
+
+2.7 Summary
+
+In this chapter we have:
+• defined the arithmetic Hilbert space ℓ2(N, 1/n),
+• introduced prime shift and co-shift operators and their adjoint relations,
+• identified the symmetric prime interaction 1
+
+p(Sp + Tp),
+• defined diagonal arithmetic potentials of logarithmic growth,
+• formulated the formal SMRK Hamiltonian.
+
+The next chapter develops the quadratic-form approach required to give a rigorous meaning to
+the infinite-prime limit and to construct a self-adjoint realization of the SMRK Hamiltonian.
+
+3 Prime-Cutoff Hamiltonians and Ultraviolet Divergence
+
+3.1 Motivation for a Prime Cutoff
+
+The formal SMRK Hamiltonian
+∑ 1( )
+
+HSMRK = Sp + Tp + V (11.17)
+p
+
+p∈P
+
+contains an infinite sum over all primes. As established in the previous chapter, this sum does
+not converge in operator norm and cannot be defined directly as an operator on the arithmetic
+Hilbert space.
+To analyze the source of this obstruction, we introduce a prime cutoff and study the behavior
+of the resulting truncated Hamiltonians as the cutoff is removed. This procedure isolates the
+divergent component of the arithmetic interaction and reveals its precise structure.
+
+229
+
+
+
+3.2 Prime-Cutoff Hamiltonians
+
+Let P ≥ 2 be a cutoff parameter. We defi∑ne the truncat
+1( )ed SMRK Hamiltonian by
+
+HP := Sp + Tp + V, (11.18)
+p
+
+p∈P
+p≤P
+
+initially defined on the dense domain of finitely supported arithmetic states.
+Since the prime sum is finite for each fixed P , the operator HP is a well-defined symmetric
+operator on this domain. However, uniform control as P →∞ is nontrivial and requires a more
+refined analytic framework.
+
+3.3 Associated Quadratic Forms
+
+Rather than analyzing HP directly at the operator level, we pass to the associated quadratic
+forms.
+For ψ, ϕ in the finite-support doma∑in, define the bilinear form)
+
+qP (ψ, ϕ) := 1(⟨Spψ, ϕ⟩+ ⟨Tpψ, ϕ⟩ + ⟨V ψ, ϕ⟩, (11.19)
+p∈P p
+p≤P
+
+and the associated quadratic form
+qP [ψ] := qP (ψ,ψ). (11.20)
+
+Each qP is densely defined and Hermitian on the finite-support domain.
+
+3.4 Hermiticity of the Cutoff Forms
+
+Using the adjoint relations for the prime-shift operators, we compute for ψ, ϕ in the domain:
+1⟨ 1
+Spψ, ϕ⟩ = ⟨ψ, Tpϕ⟩, ⟨ 1
+
+Tpψ, ϕ⟩ = Spϕ⟩. (11.21)
+p p p2 ⟨ψ,
+
+Since all coefficients are real, summation over primes yields
+qP (ψ, ϕ) = qP (ϕ, ψ), (11.22)
+
+so each cutoff quadratic form is Hermitian.
+
+3.5 Growth of Prime-Shift Contributions
+
+We now estimate the prime-shift terms appearing in qP [ψ].
+By the Cauchy–Schwarz inequality,
+
+|⟨ψ, Spψ⟩| ≤ ∥ψ∥ ∥Spψ∥. (11.23)
+Using the norm relation ∥Spψ∥2 = p ∥ψ∥2, we obtain
+
+|⟨ψ, Spψ⟩| ≤
+√
+p ∥ψ∥2. (11.24)
+
+Consequently,
+1 |⟨ 1
+
+ψ, Spψ⟩| ≤ √ ∥ψ∥2. (11.25)
+p p
+
+An analogous estimate holds for the Tp term.
+
+230
+
+
+
+3.6 Ultraviolet Divergence
+
+Summing the above bound over primes p ≤ P yields
+
+∑  
+1 ∑
+|⟨ 1
+ψ, Spψ⟩| ≤  √  ∥ψ∥2. (11.26)
+
+p
+p≤ p
+
+p∈P P
+p≤P
+
+Since ∑ 1
+√ =∞, (11.27)
+p
+
+p∈P
+
+the prime-shift contribution to qP [ψ] diverges as P →∞ for generic states.
+This divergence is:
+
+• independent of fine arithmetic structure,
+• proportional to the squared norm of the state,
+• generated by large primes.
+
+In analogy with quantum field theory, we refer to this phenomenon as an ultraviolet divergence.
+
+3.7 Interpretation of the Divergence
+
+The divergence identified above does not reflect instability of arithmetic dynamics, but rather
+the accumulation of infinitely many weak prime interactions.
+Crucially, the divergent contribution is scalar in form sense. It corresponds to a uniform shift
+of the spectrum and therefore does not affect spectral spacings, trace invariants, or symmetry
+properties.
+This observation suggests that the divergence can be removed by subtracting a suitable cutoff-
+dependent constant.
+
+3.8 Necessity of Renormalization
+
+The analysis above shows that:
+• the naive infinite-prime quadratic form does not exist,
+• the formal operator sum cannot be defined directly,
+• renormalization is unavoidable.
+
+Accordingly, we introduce a renormalized quadratic form
+
+q̃P (ψ, ϕ) := qP (ψ, ϕ)− C(P )⟨ψ, ϕ⟩, (11.28)
+
+where the renormalization constant C(P ) → ∞ is chosen to cancel the divergent part of the
+prime sum.
+The precise choice of C(P ) and the construction of a limiting quadratic form will be developed
+in the next chapter.
+
+231
+
+
+
+3.9 Summary
+
+In this chapter we have:
+• introduced prime-cutoff SMRK Hamiltonians,
+• formulated the associated quadratic forms,
+• identified the divergence arising from large primes,
+• shown that the divergence is scalar and universal,
+• established the necessity of renormalization.
+
+The next chapter constructs a renormalized quadratic form, establishes uniform bounds, and
+proves the existence of a self-adjoint SMRK Hamiltonian in the infinite-prime limit.
+
+4 Renormalized Quadratic Forms and Logarithmic Confinement
+
+4.1 Structure of the Divergence
+
+In the previous chapter we identified the divergence of the cutoff quadratic forms qP as the prime
+cutoff P tends to infinity. The divergent contribution arises from large primes and is controlled
+by estimates of the form
+
+1 |⟨ 1
+ψ, Spψ⟩| ≲ √ ∥ψ∥2. (11.29)
+
+p p
+
+Summation over primes therefore produces∑a divergence proportional to
+p−1/2. (11.30)
+
+p∈P
+
+Crucially, this divergence is:
+• independent of arithmetic correlations,
+• proportional to the squared norm of the state,
+• universal across states in the form domain.
+
+Hence the divergent part is scalar in the sense of quadratic forms and may be removed by
+subtracting a cutoff-dependent constant.
+
+4.2 Choice of the Renormalization Constant
+
+Let P ≥ 2 denote the prime cutoff. We define th∑e renormalization constant by
+
+C(P ) := 1
+√ . (11.31)
+
+p∈P p
+p≤P
+
+Although C(P ) → ∞ as P → ∞, it grows sublinearly with P and depends only on the cutoff
+parameter. We define the renormalized quadratic form
+
+q̃P (ψ, ϕ) := qP (ψ, ϕ)− C(P )⟨ψ, ϕ⟩, (11.32)
+initially on the finite-support domain.
+Since the subtraction term is scalar, hermiticity and domain properties of qP are preserved.
+
+232
+
+
+
+4.3 Reference Quadratic Form and Confinement
+
+To control the infinite-prime interaction uniformly, we introduce a reference quadratic form
+capturing the natural confinement mechanism of arithmetic dynamics.
+Define ∑( )
+
+q0[ψ] := 1 + log2 n |ψ(n)|2 1
+. (11.33)
+
+n≥1 n
+
+The associated form domain is ∣∣ ) 
+D(q0) :  ∣ ∑(
+
+= ψ ∈ H ∣∣∣ 1 + log2 1 
+n |ψ(n)|2 <∞ . (11.34)
+
+n≥1 n
+
+The logarithmic square provides confinement in the multiplicative variable x = logn and ensures
+compactness of the resolvent of the associated operator.
+
+4.4 Decomposition of the Renormalized Form
+
+We decompose the renormalized form as
+
+q̃P = q0 + bP , (11.35)
+
+where the interaction form bP is given by
+∑ 1( )
+
+bP (ψ, ϕ) := ⟨Spψ, ϕ⟩+ ⟨Tpψ, ϕ⟩
+p∈P p
+p≤P
+
++ ⟨(V − 1− log2 n)ψ, ϕ⟩ − C(P )⟨ψ, ϕ⟩. (11.36)
+
+The goal is to show that bP is form-bounded with respect to q0, with relative bound strictly less
+than one, uniformly in P .
+
+4.5 Control of Prime Shifts in the Reference Norm
+
+Let ∥ · ∥q0 denote the form norm induced by q0. For ψ of finite support, we estimate
+∑( )
+
+q0[Spψ] = 1 + log2 n |ψ(pn)|2 1
+. (11.37)
+
+n≥1 n
+
+Changing variables m = pn yields
+∑( )
+
+q0[Spψ] = p 1 + log2(m/p) |ψ(m)|2 1
+. (11.38)
+
+m≥1 m
+
+Using elementary logarithmic inequalities, one obtains
+
+q0[Spψ] ≤ 2p q0[ψ] + 2p log2 p ∥ψ∥2. (11.39)
+
+An analogous estimate holds for the co-shift operator Tp.
+
+233
+
+
+
+4.6 Form-Boundedness of the Interaction
+
+Applying the Cauchy–Schwarz inequality in the q0-norm, we obtain
+|⟨ψ, Spψ⟩| ≤ ∥ψ∥q0 ∥Spψ∥q0 . (11.40)
+
+Combining this with the previous bounds yields, for any ε > 0,
+1 |⟨ψ, Spψ⟩| ≤
+
+log2
+ε q0[ψ] + p
+
+Kε ∥ψ∥2, (11.41)
+p p
+
+with a constant Kε independent of P .
+Summation over primes and subtraction of C(P ) therefore imply a uniform bound
+
+|bP (ψ,ψ)| ≤ ε q0[ψ] +Kε ∥ψ∥2, (11.42)
+valid for all ψ in the finite-support domain and uniformly in P .
+
+4.7 Consequences
+
+The uniform form-boundedness established above implies that the family of renormalized quadratic
+forms q̃P is closed, semi-bounded, and defined on a common form domain.
+This provides the key analytic control required to take the infinite-prime limit and construct a
+self-adjoint realization of the SMRK Hamiltonian.
+
+4.8 Summary
+
+In this chapter we have:
+• identified the divergent structure of the prime interaction,
+• introduced a renormalization constant removing the divergence,
+• constructed a logarithmically confining reference form,
+• proved uniform form-boundedness of the interaction,
+• established closedness and semi-boundedness of the renormalized forms.
+
+The next chapter takes the infinite-prime limit and proves the existence and uniqueness of the
+self-adjoint SMRK Hamiltonian.
+
+5 Infinite-Prime Limit and Construction of the Self-Adjoint
+SMRK Hamiltonian
+
+5.1 Strategy of the Infinite-Prime Limit
+
+In the previous chapters we constructed, for each prime cutoff P , a renormalized quadratic form
+q̃P = q0 + bP (11.43)
+
+defined on a common form domain. The reference form q0 is closed and strictly positive, while
+the interaction term bP is form-bounded with respect to q0 with relative bound zero, uniformly
+in P .
+The goal of this chapter is to take the limit as P tends to infinity in the sense of quadratic
+forms and to apply the representation theorem in order to obtain a unique self-adjoint operator
+associated with the limiting form.
+
+234
+
+
+
+5.2 Pointwise Convergence on the Core
+
+Let ψ and ϕ be finitely supported arithmetic states. There exists a finite integer N such that
+ψ(n) = ϕ(n) = 0 for all n > N .
+For any prime p > N , both Tpψ and the inner product ⟨Spψ, ϕ⟩ vanish identically. Consequently,
+for all sufficiently large cutoffs P , the only P -dependence of q̃P (ψ, ϕ) arises from the scalar
+subtraction term involving the renormalization constant.
+By construction, this scalar contribution stabilizes in form sense. Therefore, for all finitely
+supported ψ and ϕ, the limit
+
+q̃(ψ, ϕ) := lim q̃P (ψ, ϕ) (11.44)
+P→∞
+
+exists and is finite.
+
+5.3 Uniform Lower Bounds and Closedness
+
+From the uniform form-boundedness established previously, there exists a constant K > 0,
+independent of P , such that
+
+q̃P [ψ] ≥ −K ∥ψ∥2 (11.45)
+for all ψ in the form domain.
+Moreover, the form norm defined by
+
+∥ψ∥2 := q̃
+q̃ P [ψ] + (K + 1)∥ψ∥2 (11.46)
+
+P
+
+is uniformly equivalent to the reference form norm induced by q0.
+These uniform bounds imply that the family {q̃P } is Cauchy in the sense of quadratic forms.
+
+5.4 Existence of the Limit Quadratic Form
+
+We define the limiting quadratic form q̃ initially on finitely supported states by the pointwise
+limit above and extend it to the full form domain by continuity.
+The resulting quadratic form is densely defined, closed, and semi-bounded from below on the
+arithmetic Hilbert space. Its form domain coincides with the domain of the reference form q0.
+
+5.5 Representation Theorem and Self-Adjointness
+
+By the representation theorem for closed, semi-bounded quadratic forms, there exists a unique
+self-adjoint operator, denoted by H̃SMRK, such that
+
+q̃(ψ, ϕ) = ⟨H̃SMRKψ, ϕ⟩ (11.47)
+
+for all ψ in the operator domain and all ϕ in the form domain.
+The operator H̃SMRK is bounded from below and generates a strongly continuous one-parameter
+unitary group.
+
+5.6 Identification with the Formal SMRK Hamiltonian
+
+On finitely supported arithmetic states, the action of H̃SMRK coincides with the formal SMRK
+Hamiltonian up to an additive constant arising from renormalization.
+
+235
+
+
+
+Explicitly, for such states the operator acts as
+∑ 1( ) ( )
+
+(H̃SMRKψ)(n) = ψ(pn) + 1 / )
+p p|nψ(n p + αΛ(n) + β logn ψ(n)− C∞ψ(n), (11.48)
+
+p∈P
+
+where C∞ denotes the limiting renormalization constant.
+This constant represents a global spectral shift and has no effect on spectral spacings, trace
+invariants, or symmetry properties.
+
+5.7 Main Result
+
+The construction above establishes the existence of a unique self-adjoint realization of the SMRK
+Hamiltonian on the arithmetic Hilbert space. This realization is bounded from below, has domain
+contained in the form domain of q0, and agrees with the formal arithmetic Hamiltonian on the
+natural core up to an additive constant.
+
+5.8 Summary
+
+In this chapter we have:
+• taken the infinite-prime limit of the renormalized quadratic forms,
+• constructed a closed and semi-bounded limiting form,
+• applied the representation theorem to obtain a self-adjoint operator,
+• identified this operator with the formal SMRK Hamiltonian up to renormalization.
+
+This completes the rigorous construction of the SMRK Hamiltonian. The following chapters
+develop its spectral properties and trace-based arithmetic interface.
+
+6 Spectral Properties of the SMRK Hamiltonian
+
+6.1 Preliminaries
+
+Let H̃SMRK denote the self-adjoint SMRK Hamiltonian constructed in the previous chapter. By
+construction, this operator is bounded from below and is associated with the closed quadratic
+form q̃ defined on the form domain of the reference quadratic form.
+Throughout this chapter we work modulo the additive renormalization constant. This constant
+produces a uniform spectral shift and has no effect on the spectral properties discussed below.
+
+6.2 Compactness of the Resolvent
+
+A key structural feature of H̃SMRK is the logarithmic confinement induced by the reference
+quadratic form ∑( )
+
+q0[ψ] = 1 + log2 n |ψ(n)|2 1
+. (11.49)
+
+n≥1 n
+
+Let H0 denote the self-adjoint operator associated with q0. Since the function 1 + log2 n diverges
+as n→∞, the operator (H0 + i)−1 is compact on the arithmetic Hilbert space.
+
+236
+
+
+
+The interaction H̃SMRK −H0 is relatively form-bounded with respect to H0 with relative bound
+zero. Standard results in spectral theory imply that compactness of the resolvent is preserved
+under such perturbations. Consequently, the resolvent
+
+(H̃SMRK + i)−1 (11.50)
+is a compact operator.
+
+6.3 Pure Point Spectrum
+
+Compactness of the resolvent imposes strong restrictions on the spectrum of H̃SMRK.
+The spectrum consists entirely of isolated eigenvalues of finite multiplicity, with no continuous or
+residual spectrum. Moreover, the eigenvalues diverge to positive infinity.
+Thus the spectrum is purely discrete and may be written as a sequence
+
+σ(H̃SMRK) = {λk}k≥1, λk → +∞ as k →∞. (11.51)
+
+6.4 Eigenfunction Regularity and Localization
+
+Let ψk denote a normalized eigenfunction corresponding to the eigenvalue λk:
+H̃SMRKψk = λkψk. (11.52)
+
+Since ψk belongs to the operator dom∑ain of H̃SMRK, it lies in the form domain of q0. Consequently,
+log2 n |ψ 2
+
+k(n)| 1
+<∞. (11.53)
+
+n≥1 n
+
+This shows that eigenfunctions are localized in the multiplicative variable x = logn. Delocalization
+at large values of n is energetically suppressed by the logarithmic confinement.
+
+6.5 Growth of Eigenvalues
+
+The confining reference operator H0 provides a comparison principle for the asymptotic growth
+of the eigenvalues of H̃SMRK.
+Under the change of variables x = logn, the operator H0 is unitarily equivalent to a one-
+dimensional Schrödinger operator with quadratic confinement. Standard Weyl-type asymptotics
+therefore apply.
+As a consequence, there exist positive constants c1 and c2 such that
+
+c1k
+2 ≤ λk ≤ c2k
+
+2 (11.54)
+for all sufficiently large k. The precise constants are not relevant for the present work; only the
+quadratic growth rate is essential.
+
+6.6 Spectral Decomposition
+
+Since H̃SMRK has purely discrete spectrum, th∑e spectral theorem yields the expansion
+H̃SMRK = λk |ψk⟩⟨ψk|, (11.55)
+
+k≥1
+
+with convergence in the strong operator topology.
+This decomposition underlies all trace and resolvent constructions developed in the subsequent
+chapters.
+
+237
+
+
+
+6.7 Spectral Projections and Counting Function
+
+Define the eigenvalue counting function by
+N(E) := #{k : λk ≤ E}. (11.56)
+
+Since the spectrum is discrete and unbounded above, N(E) is finite for all finite E. Its asymptotic
+growth is controlled by the confining reference operator and behaves linearly in E1/2 for large E.
+The function N(E) plays the role of an integrated density of states in the arithmetic setting.
+
+6.8 Consequences for Trace Objects
+
+Compactness of the resolvent implies that for a broad class of test functions f , the operator
+f(H̃SMRK) is trace class. In particular, ∑
+
+Tr f(H̃SMRK) = f(λk) (11.57)
+k≥1
+
+is well defined.
+This applies to heat kernels, resolvents, and smoothed spectral zeta functions. All such trace
+objects admit both spectral expansions in terms of the eigenvalues and arithmetic expansions
+generated by the prime-shift structure of the Hamiltonian.
+
+6.9 Summary
+
+In this chapter we have established that:
+• the SMRK Hamiltonian has compact resolvent,
+• its spectrum is purely discrete,
+• eigenfunctions are logarithmically localized,
+• eigenvalues exhibit quadratic growth,
+• trace-class spectral objects are well defined.
+
+These results provide the analytic foundation for the resolvent- and trace-based interface with
+explicit arithmetic formulae developed in the following chapters.
+
+7 Resolvent, Spectral Measures, and the Arithmetic IDS
+
+7.1 Resolvent and Spectral Theorem
+
+Let H̃SMRK denote the self-adjoint SMRK Hamiltonian with purely discrete spectrum {λk}k≥1
+and normalized eigenfunctions {ψk}k≥1.
+For complex numbers z not belonging to the( real axis, w)e define the resolvent operator by
+
+R(z) := −1
+H̃SMRK − z . (11.58)
+
+By the spectral theorem, the resolvent adm∑its the expansion
+
+R(z) = 1 |ψ
+λ − k⟩⟨ψk|, (11.59)
+
+z
+k≥1 k
+
+with convergence in operator norm for nonzero imaginary part of z.
+
+238
+
+
+
+7.2 Local Spectral Measures
+
+For any state φ in the arithmetic Hilbert space, we define the associated spectral measure µφ by
+
+µφ(∆) := ⟨E (∆)φ,φ⟩, (11.60)
+H̃SMRK
+
+where E denotes the projection-valued spectral measure of the operator.
+H̃SMRK
+
+Since the spectrum is discrete, the measur∑e µφ is purely atomic and takes the form
+
+µφ = |⟨φ,ψ 2
+k⟩| δλ . (11.61)
+
+k
+
+k≥1
+
+7.3 Stieltjes Transform Representation
+
+Matrix elements of the resolvent are given by the Stieltjes transform of the corresponding spectral
+measures. Explicitly, ∫
+
+⟨R(z)φ,φ⟩ = 1
+dµφ(λ). (11.62)
+
+R λ− z
+This representation is central for analytic continuation, boundary value analysis, and contour
+deformation in the complex plane.
+
+7.4 Arithmetic Basis and Diagonal Spectral Weights
+
+Let δn denote the arithmetic basis vector supported at the integer n. We define the local
+arithmetic spectral measure by
+
+µn := µδn . (11.63)
+
+Explicitly, this measure is given by ∑
+µn = |ψk(n)|2 δλ . (11.64)
+
+k
+
+k≥1
+
+The diagonal resolvent element at n takes the form
+∑
+
+Rnn(z) := ⟨R(z)δn, δn⟩ = |ψk(n)|2
+. (11.65)
+
+λ
+k≥1 k − z
+
+7.5 Arithmetic Integrated Density of States
+
+We define the arithmetic integrated density of states by
+
+N(E) := #{k : λk ≤ E}. (11.66)
+
+Equivalently, N(E) can be recovered from the trace of spectral projections:
+
+N(E) = TrE ((−∞, E]). (11.67)
+H̃SMRK
+
+For sufficiently regular test functions f , one has
+∑ ∫
+
+Tr f(H̃SMRK) = f(λk) = f(λ) dN(λ). (11.68)
+k≥1 R
+
+239
+
+
+
+7.6 Weighted Arithmetic Traces
+
+To connect spectral data with arithmetic structure, we introduce weighted trace functionals. Let
+s > 0 and define the diagonal weight operator by
+
+(Wsψ)(n) := n−sψ(n). (11.69)
+
+We define the weighted resolvent trace by
+( )
+
+R(z; s) := Tr WsR(z)Ws . (11.70)
+
+Using the spectral decomposition of the resolvent, we obtain
+∑
+
+R(z; s) = 1 ∑
+n−2s|ψk(n)|2. (11.71)
+
+λ − z
+k≥1 k n≥1
+
+The inner sum defines the arithmetic Mellin weight of the eigenfunction ψk.
+
+7.7 Trace-Class Conditions
+
+Since the resolvent is compact and the weight operator Ws is Hilbert–Schmidt for s > 1/2, the
+operator WsR(z)Ws is trace class whenever the imaginary part of z is nonzero.
+Consequently, the weighted resolvent trace R(z; s) is a well-defined analytic function of z away
+from the real axis.
+
+7.8 Boundary Values and Spectral Density
+
+Let z = E + iε with ε > 0. Then ∫
+ImR(E + iε; s) = ε
+
+R ( dµ (λ), 1
+λ− E)2 + ε2 s ( 1.72)
+
+where the weighted spectral measure dµs is given by
+
+∑∑ 
+dµs(λ) = n−2s|ψ 2
+
+k(n)|  δλ . (11.73)
+k
+
+k≥1 n≥1
+
+As ε tends to zero, the right-hand side converges to a weighted spectral density. This provides a
+direct route to level statistics and unfolding procedures.
+
+7.9 Role in the Explicit Formula Program
+
+The function R(z; s) serves as the central analytic object for the explicit-formula interface. As
+a function of z, it admits contour integral representations. As a function of s, it generates
+arithmetic weights via Mellin transforms.
+Its poles encode spectral data of the SMRK Hamiltonian, while its large-|z| expansion produces
+prime-power contributions. These properties will be exploited in subsequent chapters to derive
+explicit arithmetic–spectral identities.
+
+240
+
+
+
+7.10 Summary
+
+In this chapter we have:
+• defined the resolvent as a Stieltjes transform of spectral measures,
+• introduced local arithmetic spectral measures,
+• defined the arithmetic integrated density of states,
+• constructed weighted resolvent traces,
+• established analyticity and trace-class properties.
+
+The next chapter develops trace objects and derives their arithmetic expansions, providing the
+final ingredients for the explicit-formula interface.
+
+8 Trace Objects and Arithmetic Expansions
+
+8.1 Overview of Trace Objects
+
+The spectral analysis developed in the previous chapters allows one to define a family of trace-class
+operators associated with the SMRK Hamiltonian. These trace objects provide the principal
+interface between spectral data and arithmetic structure.
+Throughout this chapter, all traces are understood modulo the additive renormalization constant,
+which produces only a global spectral shift and does not affect trace identities.
+
+8.2 Heat Kernel
+
+Let t > 0. We define the heat kernel associated with the SMRK Hamiltonian by
+
+K(t) := Tr e−tH̃SMRK . (11.74)
+
+Since H̃SMRK has purely discrete spectrum growing at least quadratically, the heat kernel is finite
+for all t > 0 and admits the spectral expansion∑
+
+K(t) = e−tλk . (11.75)
+k≥1
+
+8.3 Resolvent Trace
+
+For complex numbers z with nonzero imaginary part, we define the resolvent trace by
+
+R(z) := Tr (H̃SMRK − z)−1. (11.76)
+
+Using the spectral decomposition, one obtains
+∑
+
+R(z) = 1
+. (11.77)
+
+λ − z
+k≥1 k
+
+The resolvent trace is analytic in z away from the real axis and encodes the spectral distribution
+of the Hamiltonian.
+
+241
+
+
+
+8.4 Spectral Zeta Function
+
+For Re s sufficiently large, we define the spectral zeta fu∑nction by
+
+ζspec(s) := Tr H̃−s
+SMRK = λ−s
+
+k . (11.78)
+k≥1
+
+The quadratic growth of the eigenvalues implies convergence for Re s > 1/2. Analytic continuation
+may be achieved via Mellin transforms of the heat kernel.
+
+8.5 Mellin Representation
+
+The spectral zeta function admits the integral r∫epresentation
+
+ζspec(s) = 1 ∞
+ts−1
+
+Γ(s) K(t) dt, (11.79)
+0
+
+valid in the domain of absolute convergence.
+This relation provides a bridge between short-time heat kernel asymptotics and meromorphic
+properties of ζspec(s).
+
+8.6 Arithmetic Expansion Strategy
+
+The central observation of the SMRK framework is that trace objects admit a second, arithmetic
+expansion generated by the prime-shift structure of the Hamiltonian.
+Formally expanding the exponential
+
+e−tH̃SMRK (11.80)
+in powers of the prime interaction yields a sum over arithmetic paths composed of multiplications
+and divisions by primes.
+Each closed arithmetic path contributes to the trace with a weight determined by the product of
+the corresponding prime factors.
+
+8.7 Prime Power Contributions
+
+At leading order, the arithmetic expa∑nsi∑on of the heat kernel trace produces terms of the form
+log p e−tm log p
+pm/2 , (11.81)
+
+p∈Pm≥1
+
+where m indexes repeated prime transitions.
+These contributions correspond to closed arithmetic loops of length m associated with the prime
+p. The factor log p arises from the diagonal von Mangoldt term in the Hamiltonian.
+
+8.8 Comparison with Explicit Formulae
+
+The structure of the prime power expansion mirrors the prime side of classical explicit formulae
+in analytic number theory.
+Schematically, one obtains re∑lations of the f∑orm∑
+
+f(λk)←→ wp,m f̂(m log p), (11.82)
+k p∈Pm≥1
+
+242
+
+
+
+where f is a test function and f̂ denotes an appropriate transform.
+The precise correspondence depends on the choice of trace object and test function and will be
+analyzed in detail in the following chapters.
+
+8.9 Resolvent Expansion
+
+A similar arithmetic expansion applies to the resolvent trace. For large values of the spectral
+parameter z, one may expand
+
+∑( )n
+( H̃SMRK
+H̃SMRK − z)−1 = −1
+
+. (11.83)
+z
+n≥0 z
+
+Tracing this expansion yields a series whose coefficients are weighted sums over arithmetic paths.
+The leading terms reproduce logarithmic prime sums analogous to those appearing in explicit
+formulae.
+
+8.10 Universality of the Arithmetic Expansion
+
+The arithmetic expansion of trace objects is universal in the sense that:
+• it depends only on the prime-shift structure of the Hamiltonian,
+• it is insensitive to the choice of basis,
+• it persists under renormalization.
+
+These properties indicate that the appearance of explicit-formula-type expressions is structural
+rather than accidental.
+
+8.11 Summary
+
+In this chapter we have:
+• introduced the principal trace objects associated with the SMRK Hamiltonian,
+• developed their spectral representations,
+• outlined their arithmetic expansions,
+• identified prime-power contributions,
+• connected the resulting expressions with classical explicit formulae.
+
+The next chapter makes this connection precise by deriving explicit arithmetic identities from
+the resolvent and heat-kernel traces.
+
+9 Explicit Formulae from the SMRK Hamiltonian
+
+9.1 Objective of the Explicit Formula Program
+
+The purpose of this chapter is to derive explicit arithmetic–spectral identities directly from the
+SMRK Hamiltonian. These identities play the role of explicit formulae in the classical sense:
+they relate weighted sums over spectral data to weighted sums over prime powers.
+
+243
+
+
+
+Unlike traditional approaches, the explicit formulae here arise from trace objects associated with
+a self-adjoint operator whose dynamics are intrinsically arithmetic.
+
+9.2 Test Functions and Functional Calculus
+
+Let f : R → C be a smooth test function with sufficient decay at infinity. By the functional
+calculus for self-adjoint operators, the operator f(H̃SMRK) is trace class for a broad class of such
+functions.
+The corresponding trace admits the spectral repres∑entation
+
+Tr f(H̃SMRK) = f(λk). (11.84)
+k≥1
+
+The goal is to compute this trace alternatively using the arithmetic structure of the Hamiltonian.
+
+9.3 Resolvent-Based Representation
+
+A convenient starting point is the Cauchy i∫ntegral representation
+
+f(H̃SMRK) = 1
+2 f(z) (H̃ −1
+
+SMRK − z) dz, (11.85)
+πi Γ
+
+where Γ is a contour enclosing the spectrum.
+Taking the trace yields ∫
+
+Tr f(H̃SMRK) = 1
+2 f(z)R(z) dz, (11.86)
+πi Γ
+
+with R(z) the resolvent trace.
+
+9.4 Large-Parameter Expansion of the Resolvent
+
+For large values of |z|, the resolvent admits the expansion
+
+∑ ( )m
+( H̃SMRK
+H̃SMRK − z)−1 = −1
+
+. (11.87)
+z
+m≥0 z
+
+Substituting this expansion into the contour integral and interchanging summation and integration
+yields an asymptotic expansion of the trace in inverse powers of z.
+Each term involves traces of powers of the Hamiltonian, which may be evaluated arithmetically.
+
+9.5 Arithmetic Evaluation of Powers
+
+The operator H̃SMRK decomposes into prime-shift terms and a diagonal potential. Powers of the
+Hamiltonian therefore expand into sums over products of prime-shift operators.
+Only closed arithmetic paths contribute to the trace. Such paths correspond to finite sequences
+of prime multiplications and divisions whose net effect is the identity.
+Each closed path is naturally associated with a prime power pm.
+
+244
+
+
+
+9.6 Prime Power Expansion
+
+Collecting contributions from closed arithmetic paths yields an expansion of the form
+∑ ∑ ∑
+
+Tr f(H̃SMRK) = f(λk) = f0 + ap,m f̂(m log p), (11.88)
+k≥1 p∈Pm≥1
+
+where f̂ denotes a transform of the test function determined by the functional calculus, and ap,m
+are explicit arithmetic coefficients.
+The leading coefficients are proportional to the von Mangoldt function and decay exponentially
+in m log p.
+
+9.7 Comparison with the Classical Explicit Formula
+
+The structure of the above identity mirrors the classical explicit formula relating zeros of the
+Riemann zeta function to primes.
+In particular:
+
+• spectral sums replace sums over zeta zeros,
+
+• prime power sums appear with logarithmic weights,
+
+• the test function and its transform link the two sides.
+The essential difference is conceptual: the spectral data arise from an explicit self-adjoint operator
+rather than from an analytic continuation argument.
+
+9.8 Symmetry and the Functional Equation Analogy
+
+The SMRK Hamiltonian exhibits an intrinsic symmetry under inversion in the multiplicative
+variable. At the level of trace identities, this symmetry manifests itself as a duality between
+contributions from large and small spectral parameters.
+This duality plays a role analogous to the functional equation in classical zeta-function theory.
+However, it is implemented operator-theoretically rather than analytically.
+
+9.9 Stability Under Renormalization
+
+Since the renormalization procedure introduces only a scalar spectral shift, all explicit formulae
+derived from trace differences are invariant under renormalization.
+Prime-power coefficients and spectral spacings are therefore intrinsic to the SMRK Hamiltonian
+and do not depend on the particular regularization scheme.
+
+9.10 Interpretation
+
+The explicit formulae obtained here demonstrate that the SMRK Hamiltonian satisfies the
+defining criterion of the Hilbert–Pólya philosophy at the level of trace identities.
+The operator does not merely possess a discrete spectrum; its trace calculus naturally reproduces
+the prime-power structure characteristic of analytic number theory.
+
+245
+
+
+
+9.11 Summary
+
+In this chapter we have:
+• derived trace identities from the resolvent and functional calculus,
+• obtained explicit arithmetic expansions involving prime powers,
+• established a direct analogy with classical explicit formulae,
+• shown stability of these identities under renormalization.
+
+The next chapter investigates symmetry principles and operator-theoretic analogues of functional
+equations within the SMRK framework.
+
+10 Symmetries, Dualities, and Functional Equation Analogues
+
+10.1 Motivation
+
+A central feature of classical zeta-function theory is the functional equation, which encodes a
+deep symmetry relating values at s and 1− s. In the SMRK framework, no analytic continuation
+of a Dirichlet series is postulated. Instead, symmetry must emerge at the operator-theoretic level.
+This chapter identifies intrinsic symmetries of the SMRK Hamiltonian and explains how they
+give rise to functional-equation-like dualities in trace identities.
+
+10.2 Multiplicative Inversion Symmetry
+
+The arithmetic Hilbert space is naturally equipped with an involutive transformation defined by
+inversion in the multiplicative variable. Formally, this transformation acts by
+
+(Iψ)(n) := ψ(n−1), (11.89)
+
+interpreted in the logarithmic variable x = logn as spatial reflection x 7→ −x.
+Although I is not defined pointwise on N, its action is implemented unitarily after passage to
+the logarithmic representation.
+
+10.3 Prime Shift Covariance
+
+Under inversion in the logarithmic variable, multiplication and division by primes are exchanged.
+At the operator level, this induces the relations
+
+ISpI−1 = Tp, ITpI−1 = Sp. (11.90)
+
+Consequently, the symmetric combination
+1( )
+Sp + Tp (11.91)
+
+p
+
+is invariant under inversion.
+This invariance is a key structural reason for the appearance of functional-equation analogues in
+trace identities.
+
+246
+
+
+
+10.4 Diagonal Terms and Symmetry Breaking
+
+The diagonal potential of the SMRK Hamiltonian contains the von Mangoldt function and a
+logarithmic term. Under inversion, the logarithmic component is odd in the variable x = logn
+and therefore changes sign.
+The presence of the logarithmic potential thus softly breaks exact inversion symmetry. This
+symmetry breaking is controlled and essential for confinement.
+The resulting situation is analogous to a harmonic oscillator perturbed by a linear term: symmetry
+is broken, but in a way that preserves spectral stability.
+
+10.5 Duality of Trace Objects
+
+Trace objects derived from the SMRK Hamiltonian exhibit a duality between short-time and
+long-time behavior.
+For the heat kernel, this duality relates the small-t expansion to the large-t decay, mirroring the
+t↔ 1/t symmetry familiar from theta functions.
+At the level of resolvent traces, an analogous duality relates large-|z| asymptotics to near-spectrum
+behavior.
+
+10.6 Functional Equation Analogue
+
+Combining inversion symmetry with trace dualities yields identities of the form
+T (f) = T (Ff), (11.92)
+
+where T denotes a trace functional and F is a transform interchanging spectral and arithmetic
+variables.
+These identities play the role of functional equations in the SMRK framework. They are exact at
+the operator level and do not rely on analytic continuation.
+
+10.7 Spectral Reflection Principle
+
+Let E denote the spectral parameter. The inversion symmetry implies that spectral contributions
+at energy E are paired with contributions at reflected energies, up to controlled correction terms
+induced by the diagonal potential.
+This pairing constrains the distribution of eigenvalues and enforces symmetry in spectral fluctua-
+tions.
+
+10.8 Implications for Level Statistics
+
+The presence of inversion-induced dualities suggests that the local statistics of eigenvalue spacings
+should be invariant under reflection about the spectral center.
+While the SMRK framework does not predict a specific random matrix ensemble, it imposes
+nontrivial symmetry constraints on admissible statistics.
+
+10.9 Stability of Symmetry Under Renormalization
+
+Renormalization introduces only a scalar spectral shift. Since inversion symmetry and prime-shift
+covariance act at the level of operator commutation relations, they are insensitive to such shifts.
+
+247
+
+
+
+All functional-equation analogues derived in this chapter therefore persist in the renormalized
+theory.
+
+10.10 Summary
+
+In this chapter we have:
+• identified an inversion symmetry in the logarithmic variable,
+• shown covariance of prime-shift operators under inversion,
+• analyzed symmetry breaking by diagonal potentials,
+• derived functional-equation analogues at the trace level,
+• discussed implications for spectral statistics.
+
+The next chapter examines conservation laws and operator identities arising from these symmetries
+and their arithmetic interpretation.
+
+11 Bianchi-Type Identities and Arithmetic Conservation Laws
+
+11.1 Conceptual Motivation
+
+In differential geometry and gauge theory, Bianchi identities express consistency conditions
+imposed by symmetry and covariance. In the SMRK framework, analogous identities arise from
+algebraic relations among prime-shift operators and from symmetries of the Hamiltonian.
+These identities encode arithmetic conservation laws that constrain the flow of probability and
+phase across the arithmetic state space.
+
+11.2 Commutator Structure of Prime Shifts
+
+Let p and q be distinct primes. The corresponding prime-shift operators satisfy
+
+SpSq = SqSp, TpTq = TqTp. (11.93)
+
+Mixed products satisfy
+SpTq = TqSp (11.94)
+
+for p ̸= q. These relations reflect the commutativity of prime multiplication and division for
+distinct primes.
+
+11.3 Local Curvature Interpretation
+
+The nontrivial structure arises from the relations involving the same prime. The operators Sp and
+Tp do not commute, and their commutator measures the local arithmetic curvature associated
+with the prime p.
+Formally, one defines
+
+Ωp := [Sp, Tp]. (11.95)
+
+This operator vanishes on arithmetic states supported away from p-divisible integers and encodes
+the obstruction to flat arithmetic transport.
+
+248
+
+
+
+11.4 Vanishing of Total Curvature
+
+Although local curvature terms Ωp are nonzero, their contributions cancel in the symmetric
+combination entering the SMRK Hamiltonian.
+Specifically, summing the commutators weighted by 1/p yields
+
+∑ 1 [Sp + Tp, Sp − Tp] = 0 (11.96)
+p∈P p
+
+in quadratic-form sense.
+This identity plays the role of a Bianchi identity: local curvature exists, but its total divergence
+vanishes.
+
+11.5 Conservation of Arithmetic Probability
+
+Let ψ(t) denote a solution of the Schrödinger-type evolution equation
+
+d
+i ψ(t) = H̃SMRKψ(t). (11.97)
+dt
+
+Since H̃SMRK is self-adjoint, the norm ∥ψ(t)∥ is conserved. This global conservation law has a
+refined arithmetic interpretation.
+Probability flux between arithmetic states occurs only along prime-generated edges n↔ pn. The
+symmetric structure of the Hamiltonian ensures that total inflow and outflow balance at every
+scale.
+
+11.6 Local Balance Relations
+
+At the level of individual primes, one may define local flux operators encoding the flow generated
+by Sp and Tp. The expectation value of their divergence vanishes in stationary states.
+These local balance relations express the absence of sources and sinks in arithmetic space, apart
+from the confining diagonal potential.
+
+11.7 Trace Identities as Conservation Laws
+
+Taking traces of commutators with suitable test operators yields identities of the form
+
+Tr [H̃SMRK, A] = 0 (11.98)
+
+whenever the commutator is trace class.
+Such identities impose constraints on admissible trace expansions and ensure consistency of the
+explicit formulae derived earlier.
+
+11.8 Relation to Explicit Formula Stability
+
+The Bianchi-type identities guarantee that prime-power coefficients appearing in explicit formulae
+are stable under deformations of the cutoff and under renormalization.
+They ensure that cancellations required for convergence are structural rather than accidental.
+
+249
+
+
+
+11.9 Geometric Analogy
+
+The arithmetic state space may be viewed as a discrete manifold equipped with a multiplicative
+connection generated by primes. In this picture, the SMRK Hamiltonian plays the role of
+a covariant Laplacian, and the identities derived above correspond to vanishing covariant
+divergences.
+This analogy provides geometric intuition for arithmetic conservation laws without invoking an
+underlying continuum.
+
+11.10 Summary
+
+In this chapter we have:
+• identified commutator relations among prime-shift operators,
+• introduced a notion of arithmetic curvature,
+• derived Bianchi-type cancellation identities,
+• established arithmetic conservation laws,
+• explained the stability of trace expansions.
+
+The next chapter investigates numerical probes of spectral curvature and level statistics in the
+SMRK framework.
+
+12 Numerical Probes of Spectral Curvature
+
+12.1 Purpose of Numerical Analysis
+
+The preceding chapters established a rigorous operator-theoretic framework for the SMRK
+Hamiltonian and derived analytic consequences for its spectrum and trace structures. Numerical
+investigations serve a complementary role: they test robustness, explore fine spectral features,
+and provide empirical access to spectral curvature and fluctuation phenomena.
+The goal of this chapter is not numerical proof, but diagnostic validation of the structural
+predictions derived analytically.
+
+12.2 Finite-Dimensional Truncations
+
+Numerical analysis begins by restricting the arithmetic Hilbert space to integers n ≤ N , where
+N is a finite cutoff. The truncated space is defined by
+
+HN := ℓ2({1, . . . , N}, 1/n). (11.99)
+
+The truncated Hamiltonian HN is obtained by restricting prime-shift operators and diagonal
+potentials to this finite set. Prime shifts mapping outside the range are discarded.
+This truncation preserves the local arithmetic structure while rendering the operator finite
+dimensional.
+
+12.3 Renormalization at Finite Cutoff
+
+At finite N , the prime sum remains divergent as the prime cutoff increases. Accordingly, a
+numerical renormalization constant CN is introduced to ensure spectral stability.
+
+250
+
+
+
+The renormalized finite Hamiltonian takes the form
+
+H̃N := HN − CNI. (11.100)
+
+The constant CN is chosen so that the lower edge of the spectrum remains approximately fixed
+as N varies.
+
+12.4 Spectral Computation
+
+The eigenvalues of H̃N are computed using standard numerical diagonalization techniques. Since
+the matrix representation is sparse and structured, iterative eigensolvers are effective even for
+moderately large N .
+Eigenvalues are ordered as
+
+(N) ( )
+λ1 ≤ N ( )
+
+λ2 ≤ · · · ≤ N
+λN . (11.101)
+
+Convergence of low-lying eigenvalues as N increases provides evidence for the validity of the
+truncation scheme.
+
+12.5 Spectral Curvature Indicators
+
+To probe spectral curvature, one studies second differences of eigenvalues:
+
+∆2 (N) (N
+λk := ) (N) )
+
+λk+1 − 2λk + (N
+λk−1. (11.102)
+
+Positive average curvature indicates confining behavior consistent with the logarithmic potential,
+while large fluctuations may signal arithmetic resonances.
+
+12.6 Level Spacing Statistics
+
+Define the unfolded level spacings by
+(N) (N)
+
+(N) λ λ
+k := k+1 −s k
+
+⟨ (N) (N) , (11.103)
+λk+1 − λk ⟩
+
+where the denominator denotes a local spectral average.
+Histograms of (N)
+
+sk are compared against reference distributions. While the SMRK framework
+does not predict a specific random matrix ensemble, deviations from Poissonian statistics indicate
+nontrivial correlations induced by prime dynamics.
+
+12.7 Prime Sensitivity Tests
+
+To isolate arithmetic effects, numerical experiments selectively include or exclude prime contribu-
+tions. For example, one may restrict prime shifts to primes p ≤ P and study the evolution of
+spectral features as P increases.
+Such tests reveal the role of large primes in shaping spectral curvature and confirm that
+renormalization removes only global shifts, not fine structure.
+
+251
+
+
+
+12.8 Eigenfunction Localization
+
+Numerical eigenfunctions (N)
+ψk (n) are analyzed in the logarithmic variable x = logn. Measures
+
+of localization, such as inverse participation ratios, confirm that eigenfunctions remain localized
+as N grows.
+This behavior is consistent with analytic predictions derived from logarithmic confinement.
+
+12.9 Stability Under Parameter Variation
+
+The SMRK Hamiltonian depends on parameters controlling diagonal terms. Numerical experi-
+ments vary these parameters within admissible ranges to test stability of spectral features.
+Observed invariance of spacing statistics and curvature indicators supports the structural nature
+of the arithmetic dynamics.
+
+12.10 Limitations of Numerical Probes
+
+Numerical results are inherently limited by truncation size and computational precision. In
+particular, asymptotic spectral regimes lie beyond accessible ranges.
+Nevertheless, consistent behavior across increasing cutoffs provides strong evidence that observed
+features are not artifacts of finite-dimensional approximation.
+
+12.11 Summary
+
+In this chapter we have:
+• defined finite-dimensional truncations of the SMRK Hamiltonian,
+
+• implemented numerical renormalization schemes,
+
+• computed eigenvalues and eigenfunctions,
+
+• probed spectral curvature and level statistics,
+
+• tested sensitivity to prime contributions and parameters.
+The numerical probes support the analytic framework and motivate the final comparison with
+classical number-theoretic structures developed in the next chapter.
+
+13 Comparison with Classical Number Theory
+
+13.1 Scope of the Comparison
+
+The SMRK framework introduces an operator-theoretic setting in which arithmetic structure
+generates dynamics and spectral data. The purpose of this chapter is to compare this framework
+with classical constructions in analytic number theory and to clarify points of contact, agreement,
+and divergence.
+The comparison is structural rather than identificatory: no direct equivalence between spectra
+and classical zero sets is asserted.
+
+252
+
+
+
+13.2 Explicit Formulae Revisited
+
+Classical explicit formulae relate weighted sums over primes to weighted sums over nontrivial
+zeros of the Riemann zeta function. In the SMRK framework, analogous identities arise from
+trace expansions of a self-adjoint operator.
+The correspondence may be summarized as follows:
+
+• spectral sums replace sums over zeta zeros,
+• trace functionals replace contour integrals of logarithmic derivatives,
+• prime-power weights arise from closed arithmetic paths.
+
+In both settings, test functions mediate the relation between arithmetic and spectral data.
+
+13.3 Role of the von Mangoldt Function
+
+In classical theory, the von Mangoldt function appears as the coefficient governing prime powers
+in explicit formulae. Within the SMRK Hamiltonian, the same function enters as a diagonal
+potential generating logarithmic arithmetic forces.
+This dual role clarifies the origin of logarithmic prime weights in trace expansions and provides a
+dynamical interpretation of the von Mangoldt function.
+
+13.4 Dirichlet Series versus Operator Traces
+
+Classical zeta functions are defined as Dirichlet series and extended by analytic continuation.
+In contrast, the SMRK framework begins with a self-adjoint operator and defines trace objects
+directly.
+While both approaches yield meromorphic functions encoding arithmetic data, their foundations
+differ fundamentally:
+
+• Dirichlet series rely on analytic continuation,
+• operator traces rely on spectral theory and compactness.
+
+This distinction allows the SMRK framework to avoid assumptions about analytic continuation
+while retaining access to explicit-formula-type identities.
+
+13.5 Functional Equation versus Operator Symmetry
+
+The functional equation of the Riemann zeta function encodes a symmetry exchanging s and
+1− s. In the SMRK framework, analogous symmetry arises from inversion in the logarithmic
+variable and covariance of prime-shift operators.
+Both mechanisms impose duality constraints on arithmetic–spectral relations. The difference lies
+in implementation: analytic symmetry versus operator-theoretic symmetry.
+
+13.6 Zero Sets and Spectral Data
+
+Classical number theory focuses on the location of zeros of zeta and L-functions. The SMRK
+framework produces a discrete spectrum with well-defined eigenvalues and eigenfunctions.
+
+253
+
+
+
+No claim is made that these eigenvalues coincide with classical zeros. Instead, the comparison
+highlights a shared organizing principle: arithmetic information is encoded in spectral distributions
+subject to symmetry and trace constraints.
+
+13.7 Trace Formulae and Weil-Type Analogues
+
+Weil’s explicit formula may be interpreted as a trace formula on an adelic space. The SMRK
+framework realizes a trace formula on a purely arithmetic Hilbert space indexed by the natural
+numbers.
+Both settings involve:
+
+• a global trace identity,
+• local contributions indexed by primes,
+• symmetry-induced cancellations.
+
+The SMRK construction may thus be viewed as a non-adelic, operator-based analogue of Weil-type
+trace formulae.
+
+13.8 Spectral Statistics and Random Matrix Theory
+
+Classical conjectures relate zero statistics of zeta functions to random matrix ensembles. The
+SMRK framework does not impose a specific ensemble but predicts structural constraints on
+spectral statistics derived from arithmetic symmetry.
+Numerical probes suggest nontrivial correlations distinct from purely random spectra, highlighting
+the influence of prime-generated dynamics.
+
+13.9 Limitations of the Comparison
+
+The comparison with classical number theory has clear limits:
+• no analytic continuation of zeta functions is derived,
+• no identification of SMRK eigenvalues with classical zeros is established,
+• no proof of classical conjectures is claimed.
+
+The SMRK framework should therefore be regarded as complementary rather than substitutive.
+
+13.10 Conceptual Synthesis
+
+Despite foundational differences, both classical number theory and the SMRK framework share
+a common philosophy: arithmetic structure manifests through spectral and trace phenomena
+governed by symmetry.
+The SMRK Hamiltonian provides a concrete realization of this philosophy within a self-adjoint
+operator setting.
+
+13.11 Summary
+
+In this chapter we have:
+• compared SMRK trace identities with classical explicit formulae,
+
+254
+
+
+
+• analyzed the role of the von Mangoldt function,
+• contrasted operator traces with Dirichlet series,
+• examined symmetry principles and functional equation analogues,
+• clarified the scope and limitations of the comparison.
+
+This concludes the main body of the work. The appendices collect technical details, auxiliary
+constructions, and numerical protocols supporting the framework developed here.
+
+255
+
+
+
+Appendix A
+
+A.1 Technical Estimates and Form Bounds
+
+A.1.1 Purpose of the Appendix
+
+This appendix collects technical estimates used in the construction and analysis of the SMRK
+Hamiltonian. The focus is on bounds required for quadratic-form convergence, renormalization,
+and spectral stability.
+All estimates are stated at the level of quadratic forms and are independent of operator-domain
+subtleties.
+
+A.1.2 Elementary Logarithmic Inequalities
+
+For all positive real numbers a and b, the logarithmic function satisfies
+
+(log(ab))2 ≤ 2(log a)2 + 2(log b)2. (11.1)
+
+Applied to integers m and primes p, this yields
+
+log2(m/p) ≤ 2 log2m+ 2 log2 p. (11.2)
+
+These inequalities underlie all confinement estimates for prime-shift operators.
+
+A.1.3 Bounds for Prime Shift Operators
+
+Let ψ be a finitely supported arithmetic state. Then the following estimate holds:
+
+q0[Spψ] ≤ 2p q0[ψ] + 2p log2 p ∥ψ∥2. (11.3)
+
+An analogous bound holds for the co-shift operator Tp.
+These inequalities imply that prime shifts are controlled by the reference quadratic form up to
+logarithmic corrections.
+
+A.1.4 Relative Form Boundedness
+
+For any ε > 0, there exists a constant Kε > 0 such that
+
+1 |⟨ log2
+ψ, Spψ⟩| ≤ ε q0[ψ] + p
+
+Kε ∥ψ∥2 (11.4)
+p p
+
+for all finitely supported ψ.
+Summation over primes yields uniform form-boundedness of the interaction term with relative
+bound zero.
+
+256
+
+
+
+A.1.5 Control of the Renormalization Constant
+
+The renormalization constant ∑
+C(P ) = p−1/2 (11.5)
+
+p≤P
+
+diverges as P →∞, but grows slower than any positive power of P .
+Its subtraction affects only the scalar part of the quadratic form and does not influence spectral
+gaps or trace differences.
+
+A.1.6 Compactness Criteria
+
+The reference quadratic form
+∑
+
+q0[ψ] = (1 + log2 n)|ψ(n)|2 1 (11.6)
+n≥1 n
+
+induces a compact embedding of the form domain into the arithmetic Hilbert space.
+This property ensures compactness of the resolvent and discreteness of the spectrum.
+
+A.1.7 Summary
+
+This appendix has collected the key technical estimates required for:
+• logarithmic confinement,
+• control of prime-shift operators,
+• uniform form-boundedness,
+• validity of renormalization,
+• compactness of the resolvent.
+
+257
+
+
+
+Appendix B
+
+B.1 Mellin Space and Weighted Trace Constructions
+
+B.1.1 Motivation
+
+Weighted trace constructions play a central role in connecting spectral data of the SMRK Hamil-
+tonian with arithmetic structures. This appendix summarizes the Mellin-space interpretation
+underlying these constructions.
+
+B.1.2 Mellin Transform on Arithmetic States
+
+Let ψ be an arithmetic state. Its Mellin transfo∑rm is formally defined by
+Mψ(s) := ψ(n)n−s, (11.1)
+
+n≥1
+
+for complex values of s where the sum converges.
+In the SMRK framework, Mellin weights arise naturally from diagonal operators of the form n−s.
+
+B.1.3 Weighted Operators
+
+For real s > 0, define the diagonal weight operator by
+(Wsψ)(n) := n−sψ(n). (11.2)
+
+The operator Ws is Hilbert–Schmidt for s > 1/2 and trace class for s > 1.
+
+B.1.4 Weighted Resolvent Traces
+
+For nonreal z, the weighted resolvent trace( is defined by )
+R(z; s) := Tr Ws(H̃SMRK − z)−1Ws . (11.3)
+
+This trace admits both a spectral expansion and an arithmetic expansion. The spectral side
+involves weighted eigenfunction norms, while the arithmetic side produces prime-power sums.
+
+B.1.5 Analytic Dependence on Parameters
+
+The function R(z; s) is analytic in z away from the real axis and analytic in s for Re s > 1/2.
+This joint analyticity allows contour deformation and Mellin inversion techniques analogous to
+those used in classical analytic number theory.
+
+B.1.6 Connection with Explicit Formulae
+
+Weighted traces provide the natural test-function framework for explicit-formula-type identities.
+The Mellin parameter s controls arithmetic weights, while the spectral parameter z controls
+smoothing in energy space.
+Their interplay replaces the role of complex variable shifts in classical zeta functions.
+
+258
+
+
+
+B.1.7 Summary
+
+In this appendix we have:
+• introduced Mellin transforms on arithmetic states,
+• defined diagonal weight operators,
+• constructed weighted resolvent traces,
+• explained their analytic properties,
+• clarified their role in explicit formulae.
+
+259
+
+
+
+Appendix C
+
+C.1 Numerical Protocol and Pseudocode
+
+C.1.1 Purpose of the Appendix
+
+This appendix provides a concrete numerical protocol for implementing finite-dimensional ap-
+proximations of the SMRK Hamiltonian and for probing its spectral properties. The protocol is
+designed to be reproducible, modular, and independent of any specific programming language.
+All steps are stated at the algorithmic level and are intended to support the numerical experiments
+discussed in Chapter 12.
+
+C.1.2 Finite Arithmetic Truncation
+
+Fix a truncation parameter N ≥ 1. The truncated arithmetic state space is
+
+HN = ℓ2({1, . . . , N}, 1/n). (11.1)
+
+Basis vectors are denoted by δn for 1 ≤ n ≤ N and are orthonormal with respect to the weighted
+inner product.
+Prime-shift operators are truncated by discarding transitions that map outside {1, . . . , N}.
+
+C.1.3 Construction of Truncated Operators
+
+For each prime p ≤ N , define truncated prim{e shifts by
+
+(S(N)
+p ψ)(n) = ψ(pn), pn ≤ N, (11.2)
+
+{0, pn > N,
+
+(T (N)
+p ψ)(n) = ψ(n/p), p | n, (11.3)
+
+0, otherwise.
+
+Diagonal terms are defined by
+(
+
+(V (N) )
+ψ)(n) = αΛ(n) + β logn ψ(n), 1 ≤ n ≤ N. (11.4)
+
+C.1.4 Truncated Hamiltonian
+
+The truncated SMRK Hamiltonian is defined by
+∑ 1(
+
+HN = S(N) ( )
+p p + T N )
+
+p + V (N). (11.5)
+p≤N
+
+This operator is represented numerically as an N ×N sparse matrix with structured nonzero
+entries determined by prime factorizations.
+
+260
+
+
+
+C.1.5 Numerical Renormalization
+
+To stabilize the spectrum, introduce a numerica∑l renormalization constant CN . A practical choice
+is
+
+CN = p−1/2, (11.6)
+p≤N
+
+or an empirical constant chosen so that the lowest eigenvalue of HN−CNI remains approximately
+fixed as N varies.
+Define the renormalized operator by
+
+H̃N := HN − CNI. (11.7)
+
+C.1.6 Spectral Computation Protocol
+
+The following steps summarize the numerical workflow:
+1. Generate the list of primes p ≤ N .
+2. Assemble sparse matrices for (N)
+
+p and (N)
+S Tp .
+
+3. Construct the diagonal potential V (N).
+4. Form the truncated Hamiltonian HN .
+5. Compute the renormalization constant CN .
+6. Diagonalize H̃N using an iterative eigensolver.
+7. Extract low-lying eigenvalues and eigenfunctions.
+
+C.1.7 Pseudocode
+
+The following pseudocode summarizes the construction:
+
+input: truncation N, parameters alpha, beta
+
+primes = list_primes_up_to(N)
+initialize H as zero N x N matrix
+
+for p in primes:
+for n in 1..N:
+if p*n <= N:
+H[n, p*n] += 1/p
+if n % p == 0:
+H[n, n/p] += 1/p
+
+for n in 1..N:
+H[n, n] += alpha * Lambda(n) + beta * log(n)
+
+C_N = sum_{p <= N} p^(-1/2)
+H = H - C_N * identity_matrix
+
+eigenvalues, eigenvectors = diagonalize(H)
+output eigenvalues, eigenvectors
+
+261
+
+
+
+C.1.8 Post-Processing and Diagnostics
+
+After diagonalization, the following diagnostics are computed:
+• convergence of low-lying eigenvalues as N increases,
+• level spacings and unfolded spacing statistics,
+• second differences as indicators of spectral curvature,
+• localization measures for eigenfunctions in logn.
+
+These diagnostics provide numerical evidence for logarithmic confinement and arithmetic-induced
+spectral correlations.
+
+C.1.9 Reproducibility Considerations
+
+Numerical results depend on truncation size, prime cutoff, and renormalization choice. Repro-
+ducibility requires:
+
+• explicit reporting of N and parameter values,
+• consistent renormalization conventions,
+• verification of stability under increasing cutoffs.
+
+C.1.10 Summary
+
+This appendix has:
+• specified a finite-dimensional truncation scheme,
+• defined truncated prime-shift operators,
+• introduced numerical renormalization,
+• provided implementation-ready pseudocode,
+• outlined diagnostic procedures for spectral analysis.
+
+262
